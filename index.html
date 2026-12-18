@@ -59,6 +59,35 @@ nav svg{width:24px;height:24px;fill:currentColor}
 #snack{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);background:var(--t);color:var(--s);border-radius:8px;padding:14px 16px;display:none;z-index:30;max-width:568px;margin:0 auto}
 #snack.on{display:block}
 #lock{position:fixed;inset:0;background:var(--s);z-index:40;display:flex;flex-direction:column;justify-content:center;padding:32px;max-width:420px;margin:0 auto}
+
+.btn{position:relative;overflow:hidden;transition:transform .15s cubic-bezier(.2,0,0,1),filter .15s}
+.btn:active{transform:scale(.97);filter:brightness(.96)}
+nav i{position:relative;overflow:hidden;transition:background .25s}
+nav button{transition:color .25s}
+nav .on svg{animation:pop .35s cubic-bezier(.2,0,0,1)}
+.rp{position:absolute;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;transform:scale(0);animation:rp .55s ease-out forwards}
+@keyframes rp{to{transform:scale(2.4);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes snk{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--e) 55%,transparent)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes blink{from{opacity:.7}to{opacity:1}}
+main.enter>*{animation:rise .4s cubic-bezier(.2,0,0,1) both}
+main.enter>*:nth-child(2){animation-delay:.06s}
+main.enter>*:nth-child(3){animation-delay:.12s}
+main.enter>*:nth-child(4){animation-delay:.18s}
+main.enter>*:nth-child(5){animation-delay:.24s}
+main.enter>*:nth-child(n+6){animation-delay:.3s}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--e);margin-right:8px;animation:pulse 1.4s infinite}
+.ab.urg{animation:blink .8s infinite alternate}
+.col i{transform-origin:bottom;animation:grow .7s cubic-bezier(.2,0,0,1) both}
+#sheet.open{animation:fade .2s}
+.sh{animation:slideUp .35s cubic-bezier(.2,0,0,1)}
+#snack.on{animation:snk .25s cubic-bezier(.2,0,0,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hidden{display:none!important}
 </style>
 </head>
@@ -95,7 +124,7 @@ const hash=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new 
 
 function rec30(){return E.filter(e=>+new Date(e.start)>Date.now()-30*864e5)}
 function vHome(){const r=rec30().length,u=tel(S.urg),d=tel(S.med);
-return (A?`<div class="card hero"><div>Épisode en cours depuis</div><div id="clock" class="clock">00:00:00</div><div id="abox" class="ab"></div><button class="btn big err" data-a="end">Il est terminé</button><button class="btn text" data-a="cancel">Annuler cet épisode</button></div>`
+return (A?`<div class="card hero"><div><span class="dot"></span>Épisode en cours depuis</div><div id="clock" class="clock">00:00:00</div><div id="abox" class="ab"></div><button class="btn big err" data-a="end">Il est terminé</button><button class="btn text" data-a="cancel">Annuler cet épisode</button></div>`
 :`<div class="card hero"><div>Aucun épisode en cours</div><button class="btn big" data-a="start">Un épisode commence</button></div>`)
 +`<div class="card"><b>Urgence</b><p class="sm">Plus de 4 heures : allez aux urgences sans attendre.</p>`
 +(u?`<a class="btn err" href="tel:${u}">Appeler les urgences</a>`:`<button class="btn tn" data-a="goset">Enregistrer mon numéro d’urgence</button>`)
@@ -117,7 +146,7 @@ function vSet(){return `<div class="card"><b>Numéros et traitement</b><label>Nu
 <div class="card"><b>Alertes</b><button class="btn tn" data-a="notif">Activer les notifications</button><p class="sm">Les alertes de 2 h, 3 h et 4 h fonctionnent quand l’application est ouverte. Réglez aussi une alarme du téléphone au début d’un épisode.</p></div>
 <div class="card"><b>Code de verrouillage</b>${S.pin?`<p class="sm">Un code est actif.</p><button class="btn tn" data-a="rmpin">Retirer le code</button>`:`<label>Nouveau code (4 chiffres)<input id="np" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn tn" data-a="setpin">Enregistrer le code</button>`}<p class="sm">Le code limite l’accès à l’application, il ne chiffre pas les données. Si vous l’oubliez, effacer les données du site dans Chrome le supprime, ainsi que le journal : faites une sauvegarde.</p></div>
 <div class="card"><b>Sauvegarde</b><button class="btn tn" data-a="export">Enregistrer une sauvegarde</button><label class="btn tn" style="margin-top:10px">Restaurer une sauvegarde<input type="file" id="imp" accept=".json,application/json" hidden></label><p class="sm" id="pers">Vos données restent sur ce téléphone.</p></div>`}
-function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+function render(a){$('#app').className=a?'enter':'';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
 const T={home:['Accueil',vHome],log:['Journal',vLog],stat:['Suivi',vStat],set:['Réglages',vSet]}[tab];
 $('#ttl').textContent=T[0];$('#app').innerHTML=T[1]();tick();
 if(tab==='set'&&navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{const n=$('#pers');if(n)n.textContent=p?'Vos données restent sur ce téléphone, stockage protégé.':'Vos données restent sur ce téléphone.'})}
@@ -139,7 +168,7 @@ function two(b,fn,l){if(b.dataset.arm)return fn();b.dataset.arm=1;b.textContent=
 function summary(){const o=['Journal priapisme, 30 derniers jours','Épisodes : '+rec30().length+(S.hyd?' | Hydrea débutée le '+S.hyd:''),''];
 rec30().forEach(e=>{const m=mins(e);o.push(ft(e.start)+' | '+(m===null?(e.end?'durée inconnue':'en cours'):fd(m))+' | sport : '+(e.sport?'oui'+(e.sm?' '+e.sm+' min':''):'non')+(e.res?' | '+e.res:'')+(e.trig&&e.trig.length?' | avant : '+e.trig.join(', '):'')+(e.note?' | '+e.note:''))});return o.join('\n')}
 const act={
-tab(b){tab=b.dataset.t;render();scrollTo(0,0)},goset(){tab='set';render()},
+tab(b){tab=b.dataset.t;render(1);scrollTo(0,0)},goset(){tab='set';render(1)},
 start(){A={t:Date.now(),al:[]};sv(K.a,A);try{if(Notification.permission==='default')Notification.requestPermission()}catch(e){}render()},
 end(){sheet(loc(A.t),loc(Date.now()),true)},add(){sheet(loc(Date.now()),'',false)},close(){$('#sheet').classList.remove('open')},
 cancel(b){two(b,()=>{A=null;sv(K.a,null);render()},'Annuler cet épisode')},
@@ -160,7 +189,8 @@ if(e.target.id==='imp'){const f=e.target.files[0];if(!f)return;try{const j=JSON.
 function showLock(){if(S.pin)$('#lock').classList.remove('hidden')}
 $('#unl').onclick=async()=>{try{if(await hash($('#pn').value)===S.pin){$('#lock').classList.add('hidden');$('#pn').value='';$('#le').textContent=''}else $('#le').textContent='Code incorrect'}catch(e){$('#le').textContent='Erreur'}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(S.pin&&hid&&Date.now()-hid>12e4)showLock()});
-showLock();render();setInterval(tick,1000);
+document.addEventListener('pointerdown',e=>{const nb=e.target.closest('nav button'),b=e.target.closest('.btn')||(nb&&nb.querySelector('i'));if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),x=document.createElement('span');x.className='rp';x.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(x);setTimeout(()=>x.remove(),600);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}});
+showLock();render(1);setInterval(tick,1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 })();
