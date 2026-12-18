@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Journal priapisme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00695c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--p:#00695c;--op:#fff;--pc:#bdefe3;--opc:#00201b;--sc:#cce8e1;--s:#f6faf8;--c:#eaf0ee;--ch:#e0e8e5;--t:#171d1c;--tv:#3f4947;--o:#6f7977;--e:#ba1a1a;--oe:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--p:#82d5c8;--op:#003731;--pc:#005047;--opc:#9ef2e4;--sc:#334b47;--s:#0e1514;--c:#1a2120;--ch:#252b2a;--t:#dee4e1;--tv:#bec9c6;--o:#899390;--e:#ffb4ab;--oe:#690005;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--s);color:var(--t);font:16px/1.5 Roboto,"Google Sans",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--s);padding:calc(env(safe-area-inset-top,0px) + 14px) 20px 10px}
+h1{font-size:28px;font-weight:400;margin:0}
+main{padding:4px 16px 130px;max-width:600px;margin:0 auto}
+.card{background:var(--c);border-radius:28px;padding:20px;margin-bottom:12px}
+.hero{background:var(--pc);color:var(--opc);text-align:center}
+.clock{font-size:52px;font-weight:500;font-variant-numeric:tabular-nums;margin:6px 0 12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;border:0;padding:0 24px;font:500 15px Roboto,system-ui,sans-serif;background:var(--p);color:var(--op);text-decoration:none;width:100%;cursor:pointer;margin-top:10px}
+.btn.big{min-height:72px;border-radius:36px;font-size:19px}
+.btn.err{background:var(--e);color:var(--oe)}
+.btn.tn{background:var(--sc);color:var(--opc)}
+.btn.text{background:none;color:var(--p)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.sm{font-size:14px;color:var(--tv);margin:8px 0 0}
+.ab{margin:0 0 14px;font-size:15px}
+.ab.urg{background:var(--e);color:var(--oe);border-radius:16px;padding:12px;font-weight:700}
+.long b{color:var(--e)}
+label{display:block;font-size:13px;color:var(--tv);margin-top:14px}
+input,select{width:100%;font:16px Roboto,system-ui,sans-serif;color:var(--t);background:var(--ch);border:0;border-bottom:2px solid var(--o);border-radius:12px 12px 0 0;padding:14px 12px;margin-top:4px;min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+label.chip{margin:0;display:block}
+.chip input{position:absolute;opacity:0;width:1px;min-height:0}
+.chip span{display:block;padding:9px 14px;border:1px solid var(--o);border-radius:10px;font-size:14px;color:var(--tv)}
+.chip input:checked+span{background:var(--sc);color:var(--opc);border-color:transparent}
+.chip input:focus-visible+span{outline:3px solid var(--p)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--ch);border-radius:20px;padding:14px}
+.st b{display:block;font-size:26px;font-weight:500}
+.st span{font-size:13px;color:var(--tv)}
+.chart{display:flex;gap:6px;align-items:flex-end;height:170px;margin-top:14px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:12px}
+.col i{display:block;width:100%;background:var(--p);border-radius:8px 8px 0 0;min-height:2px}
+.col small{font-size:11px;color:var(--tv)}
+.col.hy small{color:var(--e);font-weight:700}
+textarea{width:100%;min-height:130px;margin-top:10px;font:13px Roboto,system-ui,sans-serif;background:var(--ch);color:var(--t);border:0;border-radius:12px;padding:10px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--c);padding:12px 8px calc(env(safe-area-inset-bottom,0px) + 14px);z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--tv);font:500 12px Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+nav i{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
+nav .on{color:var(--t)}nav .on i{background:var(--sc)}
+nav svg{width:24px;height:24px;fill:currentColor}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;align-items:flex-end}
+#sheet.open{display:flex}
+.sh{background:var(--s);border-radius:28px 28px 0 0;width:100%;max-width:600px;margin:0 auto;max-height:92%;overflow:auto;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+.sh h2{font-size:22px;font-weight:400;margin:0 0 4px}
+.lbl{font-size:13px;color:var(--tv);margin-top:16px}
+#snack{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);background:var(--t);color:var(--s);border-radius:8px;padding:14px 16px;display:none;z-index:30;max-width:568px;margin:0 auto}
+#snack.on{display:block}
+#lock{position:fixed;inset:0;background:var(--s);z-index:40;display:flex;flex-direction:column;justify-content:center;padding:32px;max-width:420px;margin:0 auto}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="lock" class="hidden"><h1>Journal priapisme</h1><p class="sm">Entrez votre code à 4 chiffres.</p><input id="pn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code"><div id="le" class="sm" role="status"></div><button class="btn" id="unl">Déverrouiller</button></div>
+<header><h1 id="ttl">Accueil</h1></header>
+<main id="app"></main>
+<nav>
+<button data-a="tab" data-t="home"><i><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></i>Accueil</button>
+<button data-a="tab" data-t="log"><i><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></i>Journal</button>
+<button data-a="tab" data-t="stat"><i><svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg></i>Suivi</button>
+<button data-a="tab" data-t="set"><i><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></i>Réglages</button>
+</nav>
+<div id="sheet"></div>
+<div id="snack" role="status"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const K={e:'jp2-entries',a:'jp2-active',s:'jp2-settings'};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+let E=ld(K.e,[]),A=ld(K.a,null),S=ld(K.s,{}),tab='home',FA=false,hid=0;
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Enregistrement impossible : stockage bloqué')}};
+const pad=n=>String(n).padStart(2,'0');
+const loc=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=m=>m<60?m+' min':Math.floor(m/60)+' h '+pad(m%60);
+const ft=i=>{const d=new Date(i);return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+const mins=e=>{if(!e.end)return null;const m=Math.round((new Date(e.end)-new Date(e.start))/6e4);return m>=0?m:null};
+const tel=v=>(v||'').replace(/[^\d+]/g,'');
+const TR=['Vessie pleine','Sommeil','Peu bu','Fièvre','Alcool, tabac ou cannabis','Froid ou chaleur','Stress','Envie sexuelle'];
+const MSG={120:'2 h écoulées : buvez de l’eau. Si cela continue, préparez-vous à aller aux urgences.',180:'3 h écoulées : préparez-vous à partir aux urgences.',240:'4 h écoulées : URGENCE. Allez aux urgences maintenant.'};
+let st;function toast(m){const n=$('#snack');n.textContent=m;n.classList.add('on');clearTimeout(st);st=setTimeout(()=>n.classList.remove('on'),3000)}
+const hash=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('jp:'+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+
+function rec30(){return E.filter(e=>+new Date(e.start)>Date.now()-30*864e5)}
+function vHome(){const r=rec30().length,u=tel(S.urg),d=tel(S.med);
+return (A?`<div class="card hero"><div>Épisode en cours depuis</div><div id="clock" class="clock">00:00:00</div><div id="abox" class="ab"></div><button class="btn big err" data-a="end">Il est terminé</button><button class="btn text" data-a="cancel">Annuler cet épisode</button></div>`
+:`<div class="card hero"><div>Aucun épisode en cours</div><button class="btn big" data-a="start">Un épisode commence</button></div>`)
++`<div class="card"><b>Urgence</b><p class="sm">Plus de 4 heures : allez aux urgences sans attendre.</p>`
++(u?`<a class="btn err" href="tel:${u}">Appeler les urgences</a>`:`<button class="btn tn" data-a="goset">Enregistrer mon numéro d’urgence</button>`)
++(d?`<a class="btn tn" href="tel:${d}">Appeler mon médecin</a>`:'')
++`</div><div class="card"><b>${r} épisode${r>1?'s':''}</b> ces 30 derniers jours<p class="sm">Outil de suivi personnel. Il ne remplace pas un avis médical.</p></div>`}
+function vLog(){return `<button class="btn tn" data-a="add" style="margin:0 0 12px">Ajouter un épisode passé</button>`+(E.length?E.map(e=>{const m=mins(e);
+const meta=[e.trig&&e.trig.length?'Avant : '+e.trig.join(', '):'','Sport : '+(e.sport?'oui'+(e.sm?' ('+e.sm+' min)':''):'non'),e.res?'Résultat : '+e.res:'',e.note?'Note : '+e.note:''].filter(Boolean).join(' · ');
+return `<div class="card${m>=240?' long':''}"><b>${ft(e.start)} — ${m===null?(e.end?'durée inconnue':'en cours'):fd(m)}</b><div class="sm">${esc(meta)}</div><button class="btn text" style="width:auto;margin:6px 0 0;padding:0 8px" data-a="del" data-id="${esc(e.id)}">Supprimer</button></div>`}).join(''):'<p class="sm">Aucun épisode. Touchez « Un épisode commence » sur l’accueil.</p>')}
+function weeks(){const n=Date.now(),W=7*864e5,r=[];for(let i=7;i>=0;i--){const a=n-(i+1)*W,b=n-i*W;r.push({a,b,n:E.filter(e=>{const t=+new Date(e.start);return t>a&&t<=b}).length})}return r}
+function vStat(){const r=rec30(),ds=r.map(mins).filter(m=>m!==null),avg=ds.length?Math.round(ds.reduce((a,b)=>a+b,0)/ds.length):null,mx=ds.length?Math.max(...ds):null;
+const sp=r.filter(e=>e.sport).length,ok=r.filter(e=>e.sport&&/Terminé/.test(e.res)).length,ur=r.filter(e=>/urgences/.test(e.res)).length;
+const w=weeks(),M=Math.max(1,...w.map(x=>x.n)),h=S.hyd?+new Date(S.hyd+'T12:00'):0;
+const hyOut=h&&h<w[0].a;
+return `<div class="card"><b>30 derniers jours</b><div class="g" style="margin-top:10px"><div class="st"><b>${r.length}</b><span>épisodes</span></div><div class="st"><b>${avg===null?'–':fd(avg)}</b><span>durée moyenne</span></div><div class="st"><b>${mx===null?'–':fd(mx)}</b><span>le plus long</span></div><div class="st"><b>${ok} / ${sp}</b><span>sport : terminé / tenté</span></div><div class="st"><b>${ur}</b><span>passages aux urgences</span></div></div></div>
+<div class="card"><b>Épisodes par semaine</b><div class="chart">${w.map(x=>`<div class="col${h&&h>x.a&&h<=x.b?' hy':''}"><span>${x.n}</span><i style="height:${Math.round(x.n/M*110)}px"></i><small>${h&&h>x.a&&h<=x.b?'Hydrea':new Date(x.a).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})}</small></div>`).join('')}</div>
+<p class="sm">${S.hyd?(hyOut?'L’Hydrea a commencé avant cette période.':'La semaine « Hydrea » est celle où le traitement a débuté.'):'Indiquez la date de début de l’Hydrea dans Réglages pour la voir sur la courbe.'} L’effet se juge sur plusieurs mois.</p></div>
+<div class="card"><button class="btn tn" data-a="copy" style="margin:0">Copier le résumé pour mon médecin</button><textarea id="exp" class="hidden" readonly aria-label="Résumé"></textarea></div>`}
+function vSet(){return `<div class="card"><b>Numéros et traitement</b><label>Numéro d’urgence<input data-s="urg" type="tel" value="${esc(S.urg)}" placeholder="Numéro à appeler"></label><label>Mon médecin<input data-s="med" type="tel" value="${esc(S.med)}"></label><label>Début de l’Hydrea<input data-s="hyd" type="date" value="${esc(S.hyd)}"></label></div>
+<div class="card"><b>Alertes</b><button class="btn tn" data-a="notif">Activer les notifications</button><p class="sm">Les alertes de 2 h, 3 h et 4 h fonctionnent quand l’application est ouverte. Réglez aussi une alarme du téléphone au début d’un épisode.</p></div>
+<div class="card"><b>Code de verrouillage</b>${S.pin?`<p class="sm">Un code est actif.</p><button class="btn tn" data-a="rmpin">Retirer le code</button>`:`<label>Nouveau code (4 chiffres)<input id="np" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><button class="btn tn" data-a="setpin">Enregistrer le code</button>`}<p class="sm">Le code limite l’accès à l’application, il ne chiffre pas les données. Si vous l’oubliez, effacer les données du site dans Chrome le supprime, ainsi que le journal : faites une sauvegarde.</p></div>
+<div class="card"><b>Sauvegarde</b><button class="btn tn" data-a="export">Enregistrer une sauvegarde</button><label class="btn tn" style="margin-top:10px">Restaurer une sauvegarde<input type="file" id="imp" accept=".json,application/json" hidden></label><p class="sm" id="pers">Vos données restent sur ce téléphone.</p></div>`}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+const T={home:['Accueil',vHome],log:['Journal',vLog],stat:['Suivi',vStat],set:['Réglages',vSet]}[tab];
+$('#ttl').textContent=T[0];$('#app').innerHTML=T[1]();tick();
+if(tab==='set'&&navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(p=>{const n=$('#pers');if(n)n.textContent=p?'Vos données restent sur ce téléphone, stockage protégé.':'Vos données restent sur ce téléphone.'})}
+function notify(t){try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+try{if(Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('Journal priapisme',{body:MSG[t],tag:'ep',vibrate:[300,150,300],requireInteraction:t>=240}))}catch(e){}}
+function tick(){if(!A)return;const ms=Date.now()-A.t,m=Math.floor(ms/6e4),c=$('#clock'),b=$('#abox');
+if(c){const s=Math.floor(ms/1000);c.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
+if(b){b.className='ab'+(m>=240?' urg':'');b.textContent=m>=240?MSG[240]:m>=180?MSG[180]:m>=120?MSG[120]:'Notez l’heure. Alertes à 2 h, 3 h et 4 h tant que l’application est ouverte.'}
+const miss=[120,180,240].filter(t=>m>=t&&!(A.al||[]).includes(t));if(miss.length){A.al=(A.al||[]).concat(miss);sv(K.a,A);notify(Math.max(...miss))}}
+function sheet(s,e,fa){FA=fa;$('#sheet').innerHTML=`<div class="sh"><h2>Détails de l’épisode</h2>
+<label>Début<input type="datetime-local" id="fs" value="${s}"></label><label>Fin<input type="datetime-local" id="fe" value="${e}"></label>
+<div class="lbl">Avant l’épisode</div><div class="chips">${TR.map(t=>`<label class="chip"><input type="checkbox" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('')}</div>
+<div class="lbl">Sport pendant l’épisode</div><div class="chips"><label class="chip"><input type="radio" name="sp" value="0" checked><span>Non</span></label><label class="chip"><input type="radio" name="sp" value="1"><span>Oui</span></label></div>
+<label id="fmw" class="hidden">Durée du sport (minutes)<input type="number" id="fm" min="1" max="300" inputmode="numeric"></label>
+<label>Résultat<select id="fr"><option value="">Choisir</option><option>Terminé tout seul</option><option>Terminé après le sport</option><option>Terminé autrement</option><option>Pas terminé, urgences</option><option>Toujours en cours</option></select></label>
+<label>Note (facultatif)<input type="text" id="fn" maxlength="200"></label>
+<button class="btn" data-a="save">Enregistrer l’épisode</button><button class="btn text" data-a="close">Fermer</button></div>`;$('#sheet').classList.add('open')}
+function two(b,fn,l){if(b.dataset.arm)return fn();b.dataset.arm=1;b.textContent='Touchez encore pour confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent=l}},4000)}
+function summary(){const o=['Journal priapisme, 30 derniers jours','Épisodes : '+rec30().length+(S.hyd?' | Hydrea débutée le '+S.hyd:''),''];
+rec30().forEach(e=>{const m=mins(e);o.push(ft(e.start)+' | '+(m===null?(e.end?'durée inconnue':'en cours'):fd(m))+' | sport : '+(e.sport?'oui'+(e.sm?' '+e.sm+' min':''):'non')+(e.res?' | '+e.res:'')+(e.trig&&e.trig.length?' | avant : '+e.trig.join(', '):'')+(e.note?' | '+e.note:''))});return o.join('\n')}
+const act={
+tab(b){tab=b.dataset.t;render();scrollTo(0,0)},goset(){tab='set';render()},
+start(){A={t:Date.now(),al:[]};sv(K.a,A);try{if(Notification.permission==='default')Notification.requestPermission()}catch(e){}render()},
+end(){sheet(loc(A.t),loc(Date.now()),true)},add(){sheet(loc(Date.now()),'',false)},close(){$('#sheet').classList.remove('open')},
+cancel(b){two(b,()=>{A=null;sv(K.a,null);render()},'Annuler cet épisode')},
+del(b){two(b,()=>{E=E.filter(x=>String(x.id)!==b.dataset.id);sv(K.e,E);render()},'Supprimer')},
+save(){const s=$('#fs').value,e=$('#fe').value;if(!s)return toast('Indiquez le début');if(e&&new Date(e)<new Date(s))return toast('La fin doit être après le début');
+const sp=document.querySelector('[name=sp]:checked').value==='1';
+E.push({id:Date.now(),start:s,end:e,trig:[...document.querySelectorAll('#sheet .chips [type=checkbox]:checked')].map(x=>x.value),sport:sp,sm:sp?$('#fm').value:'',res:$('#fr').value,note:$('#fn').value.trim()});
+E.sort((a,b)=>new Date(b.start)-new Date(a.start));sv(K.e,E);if(FA){A=null;sv(K.a,null)}act.close();toast('Épisode enregistré');render()},
+copy(){const t=summary();navigator.clipboard.writeText(t).then(()=>toast('Résumé copié'),()=>{const x=$('#exp');x.value=t;x.classList.remove('hidden');x.select()})},
+export(){const b=new Blob([JSON.stringify({v:2,entries:E,settings:{hyd:S.hyd,urg:S.urg,med:S.med}},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='journal-priapisme-'+loc(Date.now()).slice(0,10)+'.json';a.click();toast('Sauvegarde enregistrée')},
+notif(){try{Notification.requestPermission().then(p=>toast(p==='granted'?'Notifications activées':'Notifications refusées'))}catch(e){toast('Notifications non disponibles')}},
+async setpin(){const v=$('#np').value;if(!/^\d{4}$/.test(v))return toast('Le code doit avoir 4 chiffres');try{S.pin=await hash(v);sv(K.s,S);toast('Code enregistré');render()}catch(e){toast('Code impossible sur cet appareil')}},
+rmpin(){delete S.pin;sv(K.s,S);toast('Code retiré');render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b)});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.s;if(k){S[k]=e.target.value;sv(K.s,S);if(k==='hyd'||k==='urg'||k==='med'){}}});
+document.addEventListener('change',async e=>{if(e.target.name==='sp')$('#fmw').classList.toggle('hidden',e.target.value!=='1');
+if(e.target.id==='imp'){const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text()),ids=new Set(E.map(x=>String(x.id)));(j.entries||[]).filter(x=>x&&x.start).forEach(x=>{if(!ids.has(String(x.id)))E.push(x)});E.sort((a,b)=>new Date(b.start)-new Date(a.start));sv(K.e,E);S=Object.assign({},j.settings||{},S);sv(K.s,S);render();toast('Sauvegarde restaurée')}catch(err){toast('Fichier non valide')}}});
+function showLock(){if(S.pin)$('#lock').classList.remove('hidden')}
+$('#unl').onclick=async()=>{try{if(await hash($('#pn').value)===S.pin){$('#lock').classList.add('hidden');$('#pn').value='';$('#le').textContent=''}else $('#le').textContent='Code incorrect'}catch(e){$('#le').textContent='Erreur'}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(S.pin&&hid&&Date.now()-hid>12e4)showLock()});
+showLock();render();setInterval(tick,1000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+})();
+</script>
+</body>
+</html>
